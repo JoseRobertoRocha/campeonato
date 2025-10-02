@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Campeonato de Futebol</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-trophy"></i>
+                <span>Campeonato de Futebol</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link active" data-section="home">
+                    <i class="fas fa-home"></i> Início
+                </a>
+                <a href="#" class="nav-link" data-section="times">
+                    <i class="fas fa-users"></i> Times
+                </a>
+                <a href="#" class="nav-link" data-section="jogadores">
+                    <i class="fas fa-user-plus"></i> Jogadores
+                </a>
+                <a href="#" class="nav-link" data-section="jogos">
+                    <i class="fas fa-calendar"></i> Jogos
+                </a>
+                <a href="#" class="nav-link" data-section="classificacao">
+                    <i class="fas fa-trophy"></i> Classificação
+                </a>
+                <a href="#" class="nav-link" data-section="transferencias">
+                    <i class="fas fa-exchange-alt"></i> Transferências
+                </a>
+                <a href="#" class="nav-link" data-section="estatisticas">
+                    <i class="fas fa-chart-bar"></i> Estatísticas
+                </a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Seção Início -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h1>Sistema de Campeonato de Futebol</h1>
+                    <p>Gerencie times, jogadores, jogos e acompanhe as estatísticas do campeonato</p>
+                </div>
+
+                <!-- Cards de estatísticas -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Times Cadastrados</h3>
+                            <span class="stat-number" id="total-times">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Jogos Realizados</h3>
+                            <span class="stat-number" id="total-jogos">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Rodada Atual</h3>
+                            <span class="stat-number" id="rodada-atual">1</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Gols Marcados</h3>
+                            <span class="stat-number" id="total-gols">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Próximos jogos e resultados -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Próximos Jogos</h3>
+                        <div id="proximos-jogos" class="jogos-list">
+                            <!-- Será preenchido via JavaScript -->
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Últimos Resultados</h3>
+                        <div id="ultimos-resultados" class="resultados-list">
+                            <!-- Será preenchido via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artilheiros -->
+                <div class="dashboard-card">
+                    <h3>Artilheiros</h3>
+                    <div id="artilheiros" class="artilheiros-list">
+                        <!-- Será preenchido via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Times -->
+        <section id="times" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Times</h2>
+                    <button class="btn btn-primary" onclick="abrirModalTime()">
+                        <i class="fas fa-plus"></i>   Novo Time
+                    </button>
+                </div>
+                <div id="times-grid" class="times-grid">
+                    <!-- Times serão carregados aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Jogadores -->
+        <section id="jogadores" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Jogadores</h2>
+                    <button class="btn btn-primary" onclick="abrirModalJogador()">
+                        <i class="fas fa-plus"></i> Novo Jogador
+                    </button>
+                </div>
+                
+                <!-- Filtros -->
+                <div class="filtros">
+                    <select id="filtro-time" onchange="filtrarJogadores()">
+                        <option value="">Todos os times</option>
+                    </select>
+                    <select id="filtro-posicao" onchange="filtrarJogadores()">
+                        <option value="">Todas as posições</option>
+                        <option value="Goleiro">Goleiro</option>
+                        <option value="Zagueiro">Zagueiro</option>
+                        <option value="Lateral">Lateral</option>
+                        <option value="Meio-campo">Meio-campo</option>
+                        <option value="Atacante">Atacante</option>
+                    </select>
+                </div>
+
+                <div id="jogadores-grid" class="jogadores-grid">
+                    <!-- Jogadores serão carregados aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Jogos -->
+        <section id="jogos" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Jogos</h2>
+                    <button class="btn btn-primary" onclick="abrirModalJogo()">
+                        <i class="fas fa-plus"></i> Novo Jogo
+                    </button>
+                </div>
+                
+                <div class="filtros">
+                    <select id="filtro-status" onchange="filtrarJogos()">
+                        <option value="">Todos os status</option>
+                        <option value="Agendado">Agendado</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Finalizado">Finalizado</option>
+                        <option value="Adiado">Adiado</option>
+                    </select>
+                </div>
+
+                <div id="jogos-list" class="jogos-list">
+                    <!-- Jogos serão carregados aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Classificação -->
+        <section id="classificacao" class="section">
+            <div class="container">
+                <h2>Classificação</h2>
+                
+                <!-- Legenda -->
+                <div class="legenda">
+                    <div class="legenda-item">
+                        <div class="cor-libertadores"></div>
+                        <span>Libertadores (1º - 4º)</span>
+                    </div>
+                    <div class="legenda-item">
+                        <div class="cor-sulamericana"></div>
+                        <span>Sul-Americana (5º - 6º)</span>
+                    </div>
+                    <div class="legenda-item">
+                        <div class="cor-rebaixamento"></div>
+                        <span>Rebaixamento (4 últimos)</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="classificacao-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Time</th>
+                                <th>P</th>
+                                <th>J</th>
+                                <th>V</th>
+                                <th>E</th>
+                                <th>D</th>
+                                <th>GP</th>
+                                <th>GC</th>
+                                <th>SG</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classificacao-body">
+                            <!-- Classificação será carregada aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Transferências -->
+        <section id="transferencias" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Transferências</h2>
+                    <button class="btn btn-primary" onclick="abrirModalTransferencia()">
+                        <i class="fas fa-plus"></i> Nova Transferência
+                    </button>
+                </div>
+                
+                <div class="filtros">
+                    <select id="filtro-status-transferencia" onchange="filtrarTransferencias()">
+                        <option value="">Todos os status</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Aprovada">Aprovada</option>
+                        <option value="Rejeitada">Rejeitada</option>
+                    </select>
+                </div>
+
+                <div id="transferencias-list" class="transferencias-list">
+                    <!-- Transferências serão carregadas aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Estatísticas -->
+        <section id="estatisticas" class="section">
+            <div class="container">
+                <h2>Estatísticas</h2>
+                
+                <!-- Navegação das estatísticas -->
+                <div class="stats-nav">
+                    <button class="stats-nav-btn active" onclick="mostrarEstatistica('artilheiros')">
+                        Artilheiros & Assistências
+                    </button>
+                    <button class="stats-nav-btn" onclick="mostrarEstatistica('disciplina')">
+                        Disciplina
+                    </button>
+                </div>
+
+                <div id="estatisticas-content">
+                    <!-- Conteúdo das estatísticas será carregado aqui -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modais -->
+    <div id="modal-time" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Time</h3>
+                <span class="close" onclick="fecharModal('modal-time')">&times;</span>
+            </div>
+            <form id="form-time" onsubmit="salvarTime(event)">
+                <div class="form-group">
+                    <label for="nome-time">Nome do Time</label>
+                    <input type="text" id="nome-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="cidade-time">Cidade</label>
+                    <input type="text" id="cidade-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="estadio-time">Estádio</label>
+                    <input type="text" id="estadio-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="fundacao-time">Ano de Fundação</label>
+                    <input type="number" id="fundacao-time" min="1800" max="2025" required>
+                </div>
+                <div class="form-group">
+                    <label for="tecnico-time">Técnico</label>
+                    <input type="text" id="tecnico-time" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-time')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-jogador" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Jogador</h3>
+                <span class="close" onclick="fecharModal('modal-jogador')">&times;</span>
+            </div>
+            <form id="form-jogador" onsubmit="salvarJogador(event)">
+                <div class="form-group">
+                    <label for="nome-jogador">Nome do Jogador</label>
+                    <input type="text" id="nome-jogador" required>
+                </div>
+                <div class="form-group">
+                    <label for="posicao-jogador">Posição</label>
+                    <select id="posicao-jogador" required>
+                        <option value="">Selecione a posição</option>
+                        <option value="Goleiro">Goleiro</option>
+                        <option value="Zagueiro">Zagueiro</option>
+                        <option value="Lateral">Lateral</option>
+                        <option value="Meio-campo">Meio-campo</option>
+                        <option value="Atacante">Atacante</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="idade-jogador">Idade</label>
+                    <input type="number" id="idade-jogador" min="16" max="50" required>
+                </div>
+                <div class="form-group">
+                    <label for="time-jogador">Time</label>
+                    <select id="time-jogador" required>
+                        <option value="">Selecione o time</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-jogador')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-jogo" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Jogo</h3>
+                <span class="close" onclick="fecharModal('modal-jogo')">&times;</span>
+            </div>
+            <form id="form-jogo" onsubmit="salvarJogo(event)">
+                <div class="form-group">
+                    <label for="time-casa">Time da Casa</label>
+                    <select id="time-casa" required>
+                        <option value="">Selecione o time da casa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="time-visitante">Time Visitante</label>
+                    <select id="time-visitante" required>
+                        <option value="">Selecione o time visitante</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="data-jogo">Data</label>
+                        <input type="date" id="data-jogo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="horario-jogo">Horário</label>
+                        <input type="time" id="horario-jogo" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="local-jogo">Local</label>
+                    <input type="text" id="local-jogo" placeholder="Ex: Maracanã - Rio de Janeiro" required>
+                </div>
+                <div class="form-group">
+                    <label for="rodada-jogo">Rodada</label>
+                    <input type="number" id="rodada-jogo" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="youtube-jogo">Link do YouTube (opcional)</label>
+                    <input type="url" id="youtube-jogo" placeholder="https://youtube.com/live/...">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-jogo')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-transferencia" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Transferência</h3>
+                <span class="close" onclick="fecharModal('modal-transferencia')">&times;</span>
+            </div>
+            <form id="form-transferencia" onsubmit="salvarTransferencia(event)">
+                <div class="form-group">
+                    <label for="jogador-transferencia">Jogador</label>
+                    <select id="jogador-transferencia" required>
+                        <option value="">Selecione o jogador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="time-origem">Time de Origem</label>
+                    <select id="time-origem" required>
+                        <option value="">Selecione o time de origem</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="time-destino">Time de Destino</label>
+                    <select id="time-destino" required>
+                        <option value="">Selecione o time de destino</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tipo-transferencia">Tipo de Transferência</label>
+                    <select id="tipo-transferencia" required>
+                        <option value="Compra">Compra</option>
+                        <option value="Empréstimo">Empréstimo</option>
+                        <option value="Livre">Livre</option>
+                        <option value="Troca">Troca</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="valor-transferencia">Valor (opcional)</label>
+                    <input type="number" id="valor-transferencia" placeholder="Digite o valor em reais" min="0">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-transferencia')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
